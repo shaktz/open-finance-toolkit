@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+/* Cream, serif headings and the yellow note match meedhimoney.com. */
+@theme {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Roboto, Arial, sans-serif;
+  --font-serif:
+    'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Noto Serif', serif;
+  --color-paper: #f9f5ea;
+  --color-surface: #ffffff;
+  --color-note: #fff6b8;
+  --color-note-line: #d9c65a;
+  --color-line: #ddd7ca;
+  --color-field: #86816f;
+  --color-ink: #2b2a22;
+  --color-muted: #5c5a4e;
+  --color-forest: #1f6b4f;
+  --color-error: #a3261b;
+  --color-series-a: #1f7a55;
+  --color-series-b: #c08410;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h1:focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .link {
+    color: var(--color-forest);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-block {
+    max-width: 42rem;
+  }
+
+  .prose-block h2 {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .prose-block p,
+  .prose-block ul {
+    margin-top: 0.75rem;
+  }
+
+  .prose-block ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+}

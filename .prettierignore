@@ -1,0 +1,5 @@
+dist
+package-lock.json
+OPEN_FINANCE_TOOLKIT_MASTER_SPEC.md
+test-results
+playwright-report

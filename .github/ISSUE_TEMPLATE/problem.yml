@@ -1,0 +1,14 @@
+name: Wrong result or other problem
+description: Report something that does not work as expected
+body:
+  - type: markdown
+    attributes:
+      value: Reports are public. Use made-up numbers, not your real financial details.
+  - type: input
+    attributes: { label: Which tool and country? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: 'What did you enter, what did you see, and what did you expect?' }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Official source, if a rate or rule is wrong }

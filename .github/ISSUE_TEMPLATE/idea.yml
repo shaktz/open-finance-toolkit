@@ -1,0 +1,6 @@
+name: Idea
+description: Suggest a tool, country or improvement
+body:
+  - type: textarea
+    attributes: { label: What would help, and why? }
+    validations: { required: true }
