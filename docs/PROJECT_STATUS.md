@@ -17,7 +17,7 @@ Updated: 2026-12-16
 | Command            | Result                                                                  |
 | ------------------ | ----------------------------------------------------------------------- |
 | `npm run check`    | Passed: types, lint, format, 119 unit tests, build                      |
-| `npm run test:e2e` | Passed: 162 of 162 (81 tests on desktop and phone sizes, Chromium only) |
+| `npm run test:e2e` | Passed: 226 of 226 (113 tests on desktop and phone sizes, Chromium only) |
 
 **Not tested:** Bluehost, Firefox, Safari, screen readers.
 

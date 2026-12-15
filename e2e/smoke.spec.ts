@@ -53,6 +53,7 @@ for (const path of paths) {
 }
 
 test('country tools are accessible in every country', async ({ page }) => {
+  test.slow(); // 28 accessibility scans in one test
   for (const slug of [
     'income-tax-calculator',
     'take-home-pay-calculator',
@@ -343,32 +344,31 @@ test('bad input shows a message, no result, and reset restores the example', asy
   await expect(amount).toHaveValue('200000');
 });
 
-test('typed numbers never leave the page', async ({ page, baseURL }) => {
-  const { problems, requests } = watch(page, baseURL ?? '');
-  for (const tool of ready) {
+for (const tool of ready) {
+  test(`${tool.slug} keeps typed numbers on the page`, async ({ page, baseURL }) => {
+    const { problems, requests } = watch(page, baseURL ?? '');
     await page.goto(base + toolPath(tool));
     await page.getByRole('button', { name: 'Reset to example' }).waitFor();
     const before = requests.length;
     const url = page.url();
-    const inputs = page.locator('main input[type="text"], main textarea');
-    await inputs.first().fill('73519');
-    await inputs.first().press('Enter');
+    const input = page.locator('main input[type="text"], main textarea').first();
+    await input.fill('73519');
+    await input.press('Enter');
     for (const summary of await page.locator('summary').all()) await summary.click();
     await page.waitForTimeout(300);
 
     expect(requests.slice(before)).toEqual([]);
     expect(page.url()).toBe(url);
-  }
-  expect(requests.join(' ')).not.toContain('73519');
-  const stored = await page.evaluate(async () => ({
-    local: localStorage.length,
-    session: sessionStorage.length,
-    cookies: document.cookie,
-    databases: (await indexedDB.databases()).length,
-  }));
-  expect(stored).toEqual({ local: 0, session: 0, cookies: '', databases: 0 });
-  expect(problems).toEqual([]);
-});
+    const stored = await page.evaluate(async () => ({
+      local: localStorage.length,
+      session: sessionStorage.length,
+      cookies: document.cookie,
+      databases: (await indexedDB.databases()).length,
+    }));
+    expect(stored).toEqual({ local: 0, session: 0, cookies: '', databases: 0 });
+    expect(problems).toEqual([]);
+  });
+}
 
 test('security policy refuses outbound connections', async ({ page }) => {
   await page.goto(`${base}/`);
