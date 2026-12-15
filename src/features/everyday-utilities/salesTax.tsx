@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useRegion } from '../../app/region';
 import { attempt } from '../../components/calculator/attempt';
 import { ChoiceField, NumberField } from '../../components/calculator/fields';
+import { RegionNotice } from '../../components/calculator/RegionNotice';
 import { ResultNote, Split } from '../../components/calculator/results';
 import type { ToolContent } from '../../components/calculator/types';
 import { useFields } from '../../components/calculator/useFields';
-import { regions } from '../../config/regions';
 import { salesTax, salesTaxReviewed } from '../../data/salesTaxRates';
 import { calculateSalesTax } from '../../lib/finance/salesTax';
 
@@ -117,9 +117,7 @@ function CalculatorByRegion() {
   const { region } = useRegion();
   return (
     <>
-      <p className="mb-5">
-        Showing <strong>{regions[region].name}</strong>. Change the country at the top of the page.
-      </p>
+      <RegionNotice />
       <Calculator key={region} />
     </>
   );

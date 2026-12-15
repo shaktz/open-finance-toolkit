@@ -52,6 +52,26 @@ for (const path of paths) {
   });
 }
 
+test('country tools are accessible in every country', async ({ page }) => {
+  for (const slug of [
+    'income-tax-calculator',
+    'take-home-pay-calculator',
+    'brokerage-trading-charges-calculator',
+    'gst-vat-sales-tax-calculator',
+  ]) {
+    await page.goto(`${base}/${slug}/`);
+    for (const country of ['IN', 'US', 'GB', 'CA', 'AU', 'EU', 'OTHER']) {
+      await page.getByLabel('Country').selectOption(country);
+      const { violations } = await new AxeBuilder({ page }).include('main').analyze();
+      expect(violations.map((v) => `${slug} ${country} ${v.id}`)).toEqual([]);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow).toBe(0);
+    }
+  }
+});
+
 test('each finished page has its own title and address for search engines', async ({ page }) => {
   for (const tool of ready) {
     const html = await (await page.request.get(base + toolPath(tool))).text();
@@ -259,6 +279,58 @@ test('files are read and saved on the device without any request', async ({ page
   await page.getByRole('button', { name: 'Save as a CSV file' }).click();
   expect((await download).suggestedFilename()).toBe('net-worth.csv');
   expect(problems.filter((problem) => !problem.startsWith('blob:'))).toEqual([]);
+});
+
+test('income tax uses each country’s rules', async ({ page }) => {
+  await page.goto(`${base}/income-tax-calculator/`);
+  await page.getByLabel('Income for the year').fill('121800');
+  await expect(result(page)).toContainText('$17,966.00');
+  await page.getByLabel('Country').selectOption('IN');
+  await page.getByLabel('Old', { exact: true }).check();
+  await page.getByLabel('Salary or pension').fill('0');
+  await page.getByLabel('Other income').fill('5100000');
+  await expect(result(page)).toContainText('₹14,69,000.00');
+  await page.getByLabel('Country').selectOption('GB');
+  await page.getByLabel('Income for the year').fill('60000');
+  await expect(result(page)).toContainText('£11,432.00');
+  await page.getByLabel('Country').selectOption('CA');
+  await expect(result(page)).toContainText('Federal income tax');
+  await page.getByLabel('Country').selectOption('AU');
+  await page.getByLabel('Income for the year').fill('100000');
+  await expect(result(page)).toContainText('$22,520.00');
+  await page.getByLabel('Country').selectOption('EU');
+  await expect(page.getByText('This calculator covers India')).toBeVisible();
+});
+
+test('take-home pay', async ({ page }) => {
+  await page.goto(`${base}/take-home-pay-calculator/`);
+  // 75,000 single: 7,670 federal tax, 4,650 Social Security, 1,087.50 Medicare.
+  await expect(result(page)).toContainText('$61,592.50');
+  await page.getByLabel('Country').selectOption('IN');
+  await expect(result(page)).toContainText('₹85,596');
+  await page.getByLabel('Country').selectOption('GB');
+  await page.getByLabel('Yearly pay').fill('60000');
+  await expect(result(page)).toContainText('£45,357.40');
+  for (const country of ['CA', 'AU']) {
+    await page.getByLabel('Country').selectOption(country);
+    await expect(result(page)).toContainText('Share of pay you keep');
+  }
+});
+
+test('trading charges', async ({ page }) => {
+  await page.goto(`${base}/brokerage-trading-charges-calculator/`);
+  await page.getByLabel('From 1 January 2027').check();
+  await expect(result(page)).toContainText('SEC fee');
+  await page.getByLabel('Country').selectOption('IN');
+  await page.getByLabel('No brokerage').check();
+  await expect(result(page)).toContainText('₹232.86');
+  await expect(result(page)).toContainText('₹9,767.14');
+  await page.getByLabel('What are you trading?').selectOption('options');
+  await expect(page.getByLabel('Exchange charge')).toHaveValue('0.03553');
+  await page.getByLabel('Country').selectOption('GB');
+  await expect(result(page)).toContainText('£500.00');
+  await page.getByLabel('Country').selectOption('AU');
+  await expect(result(page)).toContainText('only the fees and taxes you type');
 });
 
 test('bad input shows a message, no result, and reset restores the example', async ({ page }) => {

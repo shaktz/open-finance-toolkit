@@ -33,4 +33,7 @@ export const toolModules: Record<string, () => Promise<{ default: ToolContent }>
   'sortino-ratio-calculator': () => import('../features/advanced-analysis/sortino'),
   'portfolio-rebalancing-tool': () => import('../features/advanced-analysis/rebalancing'),
   'monte-carlo-retirement-simulator': () => import('../features/advanced-analysis/monteCarlo'),
+  'income-tax-calculator': () => import('../features/salary-tax/incomeTax'),
+  'take-home-pay-calculator': () => import('../features/salary-tax/takeHome'),
+  'brokerage-trading-charges-calculator': () => import('../features/trading/charges'),
 };

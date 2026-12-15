@@ -136,7 +136,7 @@ export const tools: readonly Tool[] = [
     description:
       'Itemise estimated brokerage, taxes and exchange charges on a trade in your market.',
     keywords: ['stt', 'stamp duty', 'nse', 'bse', 'sebi'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 12,
@@ -174,7 +174,7 @@ export const tools: readonly Tool[] = [
       'surcharge',
       'itr',
     ],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 15,
@@ -183,7 +183,7 @@ export const tools: readonly Tool[] = [
     category: 'salary-tax',
     description: 'Estimate monthly take-home pay from your yearly salary or CTC.',
     keywords: ['ctc', 'in-hand', 'net pay', 'paycheck', 'salary', 'pf', 'gratuity', 'take home'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 16,
