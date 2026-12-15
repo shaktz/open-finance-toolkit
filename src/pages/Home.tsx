@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { usePageTitle } from '../app/usePageTitle';
 import { CoffeeButton } from '../components/layout/CoffeeButton';
+import { GoalFinder } from '../components/layout/GoalFinder';
 import { ExternalLink } from '../components/layout/ExternalLink';
 import { site } from '../config/site';
 import { searchTools } from '../data/searchTools';
@@ -68,7 +69,9 @@ export function Home() {
         </Link>
       </p>
 
-      <div className="mt-10">
+      <GoalFinder />
+
+      <div className="mt-12">
         <label htmlFor={searchId} className="font-semibold">
           Find a tool
         </label>
@@ -78,7 +81,7 @@ export function Home() {
           autoComplete="off"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Try loan, VAT or discount"
+          placeholder="Try loan, VAT or invoice"
           className="mt-1 block min-h-12 w-full max-w-xl rounded-lg border border-field bg-surface px-4 text-lg placeholder:text-muted"
         />
         <div role="group" aria-label="Category" className="mt-4 flex flex-wrap gap-2">

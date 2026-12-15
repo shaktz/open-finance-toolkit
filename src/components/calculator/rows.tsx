@@ -125,10 +125,10 @@ export function useRows<T extends string, N extends string>(config: RowsConfig<T
       )}
     </div>
   );
-  return { editor, read };
+  return { editor, read, entries: rows };
 }
 
-function TextField({
+export function TextField({
   column,
   value,
   onChange,

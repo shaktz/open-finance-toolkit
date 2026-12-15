@@ -5,6 +5,7 @@ export const categories = {
   'salary-tax': 'Salary, Tax & Savings',
   'everyday-utilities': 'Everyday Financial Utilities',
   'advanced-analysis': 'Advanced Financial Analysis',
+  'work-business': 'Work & Business',
 } as const;
 
 export type CategoryId = keyof typeof categories;
@@ -17,7 +18,7 @@ export type CategoryId = keyof typeof categories;
 export type ToolStatus = 'planned' | 'needs-review' | 'available';
 
 export interface Tool {
-  /** Number in the master specification. */
+  /** 1 to 33 are the numbers in the master specification. Later tools continue from there. */
   id: number;
   slug: string;
   name: string;
@@ -353,6 +354,114 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'Simulate many possible outcomes for a retirement plan.',
     keywords: ['probability', 'simulation', 'corpus'],
+    status: 'available',
+  },
+  {
+    id: 34,
+    slug: 'loan-affordability-calculator',
+    name: 'Loan Affordability Calculator',
+    category: 'personal-finance',
+    description: 'Find how much you could borrow from your income and other payments.',
+    keywords: ['how much loan', 'eligibility', 'borrow', 'mortgage', 'home loan', 'afford'],
+    status: 'available',
+  },
+  {
+    id: 35,
+    slug: 'loan-refinance-calculator',
+    name: 'Loan Refinance & Balance Transfer Calculator',
+    category: 'personal-finance',
+    description: 'See if moving a loan to a new rate saves money after the fees.',
+    keywords: ['remortgage', 'switch', 'balance transfer', 'refinancing', 'home loan'],
+    status: 'available',
+  },
+  {
+    id: 36,
+    slug: 'car-buy-vs-lease-calculator',
+    name: 'Car: Buy vs Lease Calculator',
+    category: 'personal-finance',
+    description: 'Compare the real cost of leasing a car and buying it with a loan.',
+    keywords: ['auto', 'vehicle', 'pcp', 'hire', 'resale'],
+    status: 'available',
+  },
+  {
+    id: 37,
+    slug: 'monthly-budget-planner',
+    name: 'Monthly Budget Planner',
+    category: 'everyday-utilities',
+    description: 'Plan your needs, wants and savings, and see what is left each month.',
+    keywords: ['50/30/20', 'spending', 'expenses', 'income', 'budget'],
+    status: 'available',
+  },
+  {
+    id: 38,
+    slug: 'bill-and-trip-splitter',
+    name: 'Bill & Trip Splitter',
+    category: 'everyday-utilities',
+    description: 'Split shared costs with friends and see who pays whom.',
+    keywords: ['split', 'group', 'friends', 'shared expenses', 'settle', 'roommates', 'holiday'],
+    status: 'available',
+  },
+  {
+    id: 39,
+    slug: 'regular-withdrawal-calculator',
+    name: 'Regular Withdrawal (SWP) Calculator',
+    category: 'investment-planning',
+    description: 'See how long your savings last when you take money out every month.',
+    keywords: ['swp', 'systematic withdrawal plan', 'drawdown', 'pension', 'retirement income'],
+    status: 'available',
+  },
+  {
+    id: 40,
+    slug: 'early-retirement-calculator',
+    name: 'Early Retirement (FIRE) Calculator',
+    category: 'investment-planning',
+    description: 'Estimate the age when your investments could pay for your life.',
+    keywords: ['fire', 'financial independence', '4% rule', 'retire early'],
+    status: 'available',
+  },
+  {
+    id: 41,
+    slug: 'average-share-price-calculator',
+    name: 'Average Share Price & Profit Calculator',
+    category: 'trading',
+    description: 'Find your average buying price, your profit, and how many more to buy.',
+    keywords: ['stock average', 'averaging down', 'cost basis', 'profit and loss', 'shares'],
+    status: 'available',
+  },
+  {
+    id: 42,
+    slug: 'life-insurance-calculator',
+    name: 'Life Insurance Cover Calculator',
+    category: 'personal-finance',
+    description: 'Estimate how much life cover your family would need.',
+    keywords: ['term insurance', 'protection', 'sum assured', 'family'],
+    status: 'available',
+  },
+  {
+    id: 43,
+    slug: 'freelance-rate-calculator',
+    name: 'Freelance Rate Calculator',
+    category: 'work-business',
+    description: 'Turn the pay you want into an hourly and daily rate.',
+    keywords: ['hourly rate', 'day rate', 'contractor', 'consultant', 'self-employed'],
+    status: 'available',
+  },
+  {
+    id: 44,
+    slug: 'profit-margin-and-break-even-calculator',
+    name: 'Profit Margin & Break-Even Calculator',
+    category: 'work-business',
+    description: 'Work out margin, markup, prices and the sales that cover your costs.',
+    keywords: ['markup', 'pricing', 'small business', 'fixed costs', 'breakeven'],
+    status: 'available',
+  },
+  {
+    id: 45,
+    slug: 'invoice-maker',
+    name: 'Invoice Maker',
+    category: 'work-business',
+    description: 'Fill in an invoice and print it or save it as a PDF. Nothing is uploaded.',
+    keywords: ['bill', 'pdf', 'receipt', 'client', 'gst invoice', 'vat invoice'],
     status: 'available',
   },
 ];

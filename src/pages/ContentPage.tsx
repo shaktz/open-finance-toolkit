@@ -36,7 +36,8 @@ const bodies: Record<PageSlug, ReactNode> = {
       <p>
         The numbers you enter and the results are worked out inside your browser. This site does not
         send them anywhere, put them in web addresses or save them. They are gone when you close or
-        refresh the page.
+        refresh the page. The same is true for the names and details you type in the invoice maker
+        and the bill splitter.
       </p>
       <p>
         There is no account, database, analytics, advertising, tracking or cookie set by these
@@ -46,7 +47,8 @@ const bodies: Record<PageSlug, ReactNode> = {
       <h2>Files</h2>
       <p>
         Some tools can open a CSV file or save one. Your browser reads and writes these files on
-        your own device. They are never uploaded.
+        your own device. They are never uploaded. Invoices are printed or saved as a PDF by your
+        browser in the same way.
       </p>
       <h2>Your country</h2>
       <p>

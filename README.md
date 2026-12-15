@@ -4,16 +4,17 @@ The source of **Meedhimoney Free Tools**: free, private financial calculators fo
 
 Your finances. Your data. Your control.
 
-**Status: all 33 tools are live since 16 December 2026.**
+**Status: 45 tools and a goal finder, live since 16 December 2026.**
 
-| Category                | Tools                                                                                                                |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Personal finance        | SIP and lumpsum, loan EMI and prepayment, emergency fund, inflation                                                  |
-| Investment planning     | Compound interest, CAGR and XIRR, asset allocation, retirement                                                       |
-| Trading                 | Position size, risk to reward, brokerage and charges, drawdown, options payoff                                       |
-| Salary, tax and savings | Income tax, take-home pay, FD and RD                                                                                 |
-| Everyday                | Discount, GST/VAT/sales tax, percentage, currency, savings goal, net worth, debt payoff, rent or buy, education loan |
-| Advanced                | Bond yield, dividend income, correlation, beta, Sharpe, Sortino, rebalancing, Monte Carlo                            |
+| Category                | Tools                                                                                                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Personal finance        | SIP and lumpsum, loan EMI and prepayment, emergency fund, inflation, loan affordability, refinance, car buy or lease, life cover                    |
+| Investment planning     | Compound interest, CAGR and XIRR, asset allocation, retirement, early retirement, regular withdrawals                                               |
+| Trading                 | Position size, risk to reward, brokerage and charges, drawdown, options payoff, average share price                                                 |
+| Salary, tax and savings | Income tax, take-home pay, FD and RD                                                                                                                |
+| Everyday                | Discount, GST/VAT/sales tax, percentage, currency, savings goal, net worth, debt payoff, rent or buy, education loan, monthly budget, bill splitter |
+| Work and business       | Freelance rate, margin and break-even, invoice maker                                                                                                |
+| Advanced                | Bond yield, dividend income, correlation, beta, Sharpe, Sortino, rebalancing, Monte Carlo                                                           |
 
 Tax and salary rules cover India, the US, the UK, Canada and Australia. The other tools work anywhere.
 

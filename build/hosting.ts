@@ -26,7 +26,7 @@ const entries = [
     path: '/',
     title: 'Free financial calculators',
     description:
-      'Free loan, savings, investment, discount and tax calculators that run in your browser. No login and no tracking.',
+      'Free loan, budget, savings, investment, tax and business tools that run in your browser. No login and no tracking.',
   },
   ...tools
     .filter((tool) => tool.status === 'available')

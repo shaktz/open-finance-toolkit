@@ -56,6 +56,23 @@ Tests: `src/lib/finance/planning.test.ts`. All examples are independent.
 - **Dividend income:** `shares * dividend * payments`, less one flat tax rate.
 - **Net worth, currency:** sums, and amount x a typed rate. CSV export disarms cells that a spreadsheet could run as formulas.
 
+## Borrowing, household and business tools
+
+Tests: `src/lib/finance/everyday.test.ts`. Examples marked * are independent month-by-month ledgers.
+
+- **Loan affordability:** payment = income x share less other payments; the loan is the level payment formula reversed. The 40% share is an example, not a lender rule. Example*: 1,700 a month at 7% for 20 years repays 219,270.26.
+- **Refinance:** payments left now, less payments on the new loan, less fees paid in cash. Fees are covered after `fees / monthly saving`, rounded up. Example*: saves 17,456.57, covered after 27 months.
+- **Car, buy or lease:** both compared on the day the lease ends. Buying = deposit + payments made + amount owed - car value. Example*: 17,377.62 against 16,700.
+- **Life cover:** present value of monthly costs paid in advance and rising monthly with inflation, plus debts and goals, less savings and existing cover. Example*: 639,204.39.
+- **Budget:** sums compared with a split the user sets. 50/30/20 is a starting point.
+- **Splitter:** whole cents. An uneven cent goes to the first people who share the cost. The largest debtor pays the largest creditor until all are level.
+- **Regular withdrawals:** effective yearly return, withdrawal at each month end, rising once a year. Looks ahead 60 years. Example*: 243 months; highest start for 25 years 2,630.10.
+- **Early retirement:** worked in today's money with the return after inflation. Target = spending / withdrawal share. Example*: 253 months.
+- **Average share price:** fees included in cost. Target quantity = `(cost - target x held) / (target - price)`. Refused when the target is not between the average and the new price.
+- **Freelance rate:** `(take-home / (1 - tax) + costs) / (working weeks x paid hours)`. Example: 74.78.
+- **Margin and break-even:** margin on price, markup on cost, units rounded up.
+- **Invoice:** each line rounded to 0.01, then the discount, then tax once for each rate. No country's invoice rules are checked.
+
 ## Market and portfolio tools
 
 Tests: `src/lib/finance/markets.test.ts`.

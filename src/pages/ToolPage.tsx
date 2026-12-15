@@ -4,6 +4,7 @@ import { toolModules } from '../app/toolModules';
 import { usePageTitle } from '../app/usePageTitle';
 import type { ToolContent } from '../components/calculator/types';
 import { CoffeeButton } from '../components/layout/CoffeeButton';
+import { GoalProgress } from '../components/layout/GoalFinder';
 import { ExternalLink } from '../components/layout/ExternalLink';
 import { site } from '../config/site';
 import { categories, tools, type Tool } from '../data/tools';
@@ -91,6 +92,7 @@ function ToolView({ tool }: { tool: Tool }) {
       </p>
       <h1 className="mt-3 text-4xl font-semibold">{tool.name}</h1>
       <p className="mt-3 max-w-2xl text-lg">{tool.description}</p>
+      <GoalProgress slug={tool.slug} />
       {tool.status === 'available' && Body ? (
         <Suspense fallback={<p className="mt-8">Loading the calculator…</p>}>
           <Body />

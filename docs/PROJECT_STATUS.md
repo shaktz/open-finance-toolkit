@@ -2,26 +2,27 @@
 
 Updated: 2026-12-16
 
-## All 33 tools built and live at meedhimoney.com/tools
+## 45 tools live at meedhimoney.com/tools
 
 **Completed**
 
-- 33 tools with method, assumptions, worked example and tests
+- 45 tools with method, assumptions, worked example and tests
 - Income tax, take-home pay: India, US, UK, Canada, Australia
 - Trading charges: India, US, UK; typed rates elsewhere
 - CSV files opened and saved on the device
 - Upload package tested on a local Apache server
 - Uploaded to Bluehost on 16 December 2026
+- Goal finder: 13 goals, each with its tools in order
 - Buy Me a Coffee button at the top of each page and under each result
 
 **Tests**
 
 | Command            | Result                                                                   |
 | ------------------ | ------------------------------------------------------------------------ |
-| `npm run check`    | Passed: types, lint, format, 119 unit tests, build                       |
-| `npm run test:e2e` | Passed: 228 of 228 (114 tests on desktop and phone sizes, Chromium only) |
+| `npm run check`    | Passed: types, lint, format, 141 unit tests, build                       |
+| `npm run test:e2e` | Passed: 308 of 308 (154 tests on desktop and phone sizes, Chromium only) |
 
-**Live site check (16 December 2026, desktop Chrome):** all 39 pages return the expected size, all 33 tools open and show results, a missing page returns 404, and the security policy is active. No added scripts were found on the homepage.
+**Live site check (16 December 2026, desktop Chrome):** all 51 pages return the expected size, all 45 tools open and show results, a missing page returns 404, and the security policy is active. No added scripts were found on the homepage.
 
 **Not tested:** Firefox, Safari, screen readers, and the live site on a real phone.
 

@@ -86,11 +86,12 @@ test('search and category filters narrow the list', async ({ page }) => {
   await page.getByLabel('Find a tool').fill('vat');
   await expect(page.getByRole('heading', { level: 3 })).toHaveText([
     'GST, VAT & Sales Tax Calculator',
+    'Invoice Maker',
   ]);
   await page.getByRole('button', { name: 'Personal Finance' }).click();
   await expect(page.getByRole('status')).toContainText('No tools match');
   await page.getByLabel('Find a tool').fill('');
-  await expect(page.getByRole('heading', { level: 3 })).toHaveCount(4);
+  await expect(page.getByRole('heading', { level: 3 })).toHaveCount(8);
   await page.getByRole('link', { name: 'Loan EMI & Prepayment Calculator' }).click();
   await expect(page).toHaveURL(`${base}/loan-emi-and-prepayment-calculator/`);
   await expect(page.getByRole('main')).toBeFocused();
@@ -185,6 +186,18 @@ const defaults: [slug: string, expected: string[]][] = [
   ['beta-calculator', ['1.07', '0.9']],
   ['sharpe-ratio-calculator', ['1.38']],
   ['sortino-ratio-calculator', ['3.04']],
+  ['loan-affordability-calculator', ['$219,270', '$1,700.00', '$188,946']],
+  ['loan-refinance-calculator', ['$17,457', '$1,911.30', '$1,797.66', '2 years 3 months']],
+  ['car-buy-vs-lease-calculator', ['leasing costs less', '$678', '$17,378', '$16,700']],
+  ['monthly-budget-planner', ['$650.00', '51.3%', '$50 above plan']],
+  ['bill-and-trip-splitter', ['$450.00', 'Chris pays Asha', '$100.00', 'Ben pays Asha', '$70.00']],
+  ['regular-withdrawal-calculator', ['20 years 3 months', '$2,630.10']],
+  ['early-retirement-calculator', ['51', '$1,000,000', '21 years 1 month']],
+  ['average-share-price-calculator', ['$46.77', '$1,220.00', '17.39%']],
+  ['life-insurance-calculator', ['$639,204', '$599,204']],
+  ['freelance-rate-calculator', ['$74.78', '$86,000']],
+  ['profit-margin-and-break-even-calculator', ['334', '534']],
+  ['invoice-maker', ['$1,000.00']],
   ['portfolio-rebalancing-tool', ['Reduce by $10,000.00', 'Add $8,000.00', 'Add $2,000.00']],
 ];
 
@@ -396,4 +409,82 @@ test('the coffee button is at the top of each page and under each result', async
   await page.goto(`${base}/percentage-calculator/`);
   await expect(page.getByRole('main').getByRole('link', { name: /coffee/ })).toBeVisible();
   await expect(coffee).toHaveCount(2);
+});
+
+test('the goal finder leads through the tools in order', async ({ page }) => {
+  await page.goto(`${base}/`);
+  await page.getByRole('button', { name: 'Buy a home' }).click();
+  await expect(page.getByText('Should I rent or buy?')).toBeInViewport();
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole('listitem').getByRole('link', { name: 'Rent vs Buy' }).first().click();
+  const steps = page.getByRole('navigation', { name: 'Your steps' });
+  await expect(steps).toContainText('step 1 of 5');
+  await steps.getByRole('link', { name: 'Loan Affordability Calculator' }).click();
+  await expect(steps).toContainText('step 2 of 5');
+  await steps.getByRole('link', { name: 'Buy a home' }).click();
+  await expect(page.getByRole('button', { name: 'Buy a home' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.getByRole('link', { name: 'Percentage Calculator' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Percentage Calculator');
+  await expect(steps).toHaveCount(0);
+});
+
+test('splitter follows who shares each cost', async ({ page }) => {
+  await page.goto(`${base}/bill-and-trip-splitter/`);
+  const dinner = page.getByRole('group', { name: 'Cost 2' });
+  for (const name of ['Asha', 'Ben', 'Chris']) await dinner.getByLabel(name).uncheck();
+  await expect(result(page)).toContainText('at least one person');
+  await dinner.getByLabel('Ben').check();
+  await dinner.getByLabel('Paid by').selectOption({ label: 'Ben' });
+  // Hotel 100 each, museum 30 for Ben and Chris, and Ben's dinner is his own.
+  await expect(result(page)).toContainText('$130.00');
+  await page.getByRole('button', { name: 'Remove person 1' }).click();
+  await expect(dinner.getByLabel('Asha')).toHaveCount(0);
+  await expect(result(page)).toContainText('$450.00');
+});
+
+test('share average, margin and budget modes', async ({ page }) => {
+  await page.goto(`${base}/average-share-price-calculator/`);
+  await page.getByLabel('How many more to buy').check();
+  await expect(result(page)).toContainText('102.1429');
+  await page.getByLabel('Average price you want').fill('60');
+  await expect(result(page)).toContainText('Choose a target between');
+  await page.goto(`${base}/profit-margin-and-break-even-calculator/`);
+  await page.getByLabel('What do you want').selectOption('margin');
+  await expect(result(page)).toContainText('60%');
+  await page.getByLabel('What do you want').selectOption('price');
+  await expect(result(page)).toContainText('$16.67');
+  await page.goto(`${base}/monthly-budget-planner/`);
+  await page.getByLabel('Savings', { exact: true }).fill('10');
+  await expect(result(page)).toContainText('adds up to 90%');
+});
+
+test('the invoice adds tax by country and prints alone', async ({ page }) => {
+  await page.goto(`${base}/invoice-maker/`);
+  await page.getByLabel('Country').selectOption('IN');
+  for (const index of [0, 1]) await page.getByLabel('Tax rate').nth(index).fill('18');
+  await page.getByLabel('Discount on everything').fill('10');
+  const sheet = page.getByRole('region', { name: 'Invoice preview' });
+  await expect(sheet).toContainText('GST 18% on ₹900.00');
+  await expect(sheet).toContainText('₹1,062.00');
+  const printed = await page.evaluate(() => {
+    let title = '';
+    window.print = () => {
+      title = document.title;
+    };
+    [...document.querySelectorAll('button')]
+      .find((button) => button.textContent.includes('PDF'))
+      ?.click();
+    return { title, after: document.title };
+  });
+  expect(printed.title).toBe('Invoice INV-001');
+  expect(printed.after).toContain('Invoice Maker');
+  await page.emulateMedia({ media: 'print' });
+  await expect(sheet).toBeVisible();
+  await expect(page.getByRole('banner')).toBeHidden();
+  await expect(page.getByRole('contentinfo')).toBeHidden();
+  await expect(page.getByLabel('Invoice number')).toBeHidden();
 });
