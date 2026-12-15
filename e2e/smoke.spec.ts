@@ -9,7 +9,6 @@ const paths = [
   '/',
   ...ready.map(toolPath),
   ...pages.map((page) => `/${page.slug}/`),
-  '/beta-calculator/',
   '/no-such-page/',
 ];
 
@@ -145,6 +144,123 @@ test('loan with extra payments', async ({ page }) => {
   await expect(result(page)).toContainText('$1,387.50');
 });
 
+const defaults: [slug: string, expected: string[]][] = [
+  ['emergency-fund-planner', ['$12,000.00', '$750.00']],
+  ['inflation-and-purchasing-power-calculator', ['$1,790.85', '$558.39']],
+  ['cagr-and-xirr-calculator', ['13.99%']],
+  ['asset-allocation-calculator', ['$100,000.00', '60% (10% above)', '25% (10% below)']],
+  ['retirement-planning-calculator', ['shortfall', 'Extra to invest']],
+  ['position-size-calculator', ['100', '$50,000.00']],
+  ['risk-to-reward-calculator', ['1 : 3', '25%']],
+  ['drawdown-and-recovery-calculator', ['42.86%', '30%']],
+  ['options-payoff-calculator', ['$350.00', '$105.00', 'No limit']],
+  ['fd-rd-term-deposit-calculator', ['$114,888.18']],
+  ['net-worth-calculator', ['$143,000.00']],
+  ['debt-payoff-planner', ['1 year 9 months', '$1,256.15', '$1,518.60']],
+  ['rent-vs-buy-calculator', ['$178,139', '$190,270', '$1,439']],
+  ['bond-yield-calculator', ['6.694%', '6.316%']],
+  ['dividend-income-calculator', ['$1,200.00', '5%']],
+  ['portfolio-correlation-tool', ['Equity and Bonds', 'small sample']],
+  ['beta-calculator', ['1.07', '0.9']],
+  ['sharpe-ratio-calculator', ['1.38']],
+  ['sortino-ratio-calculator', ['3.04']],
+  ['portfolio-rebalancing-tool', ['Reduce by $10,000.00', 'Add $8,000.00', 'Add $2,000.00']],
+];
+
+for (const [slug, expected] of defaults) {
+  test(`${slug} shows its worked result`, async ({ page }) => {
+    await page.goto(`${base}/${slug}/`);
+    for (const text of expected) await expect(result(page)).toContainText(text);
+  });
+}
+
+test('savings goal and education loan examples', async ({ page }) => {
+  await page.goto(`${base}/savings-goal-calculator/`);
+  await page.getByLabel('Goal amount').fill('500000');
+  await page.getByLabel('Saved so far').fill('50000');
+  await page.getByLabel('Assumed return').fill('8');
+  await expect(result(page)).toContainText('$5,847.36');
+
+  await page.goto(`${base}/education-loan-calculator/`);
+  await page.getByLabel('Loan amount').fill('1000000');
+  await page.getByLabel('Interest rate').fill('10');
+  await expect(result(page)).toContainText('$16,518.84');
+  await page.getByLabel('Interest before repayment').selectOption('paid');
+  await expect(result(page)).toContainText('$13,215.07');
+});
+
+test('second modes: XIRR, value list, recurring deposit', async ({ page }) => {
+  await page.goto(`${base}/cagr-and-xirr-calculator/`);
+  await page.getByLabel('Several dated amounts').check();
+  await expect(result(page)).toContainText('$19,500.00');
+  await page.getByRole('button', { name: 'Remove cash flow 4' }).click();
+  await page.getByLabel('Amount', { exact: true }).nth(2).fill('-5');
+  await expect(result(page)).toContainText('at least one');
+
+  await page.goto(`${base}/drawdown-and-recovery-calculator/`);
+  await page.getByLabel('A list of values').check();
+  await expect(result(page)).toContainText('18.75%');
+
+  await page.goto(`${base}/fd-rd-term-deposit-calculator/`);
+  await page.getByLabel('Monthly deposits').check();
+  await expect(result(page)).toContainText('$129,098.90');
+});
+
+test('currency needs a typed rate and drops it when the pair changes', async ({ page }) => {
+  await page.goto(`${base}/currency-converter/`);
+  await expect(result(page)).toContainText('Enter today’s exchange rate');
+  await page.getByLabel('Exchange rate').fill('90');
+  await expect(result(page)).toContainText(/INR\s9,000\.00/);
+  await page.getByLabel('From').selectOption('GBP');
+  await expect(page.getByLabel('Exchange rate')).toHaveValue('');
+});
+
+test('rows can be added and bad rows block the result', async ({ page }) => {
+  await page.goto(`${base}/portfolio-rebalancing-tool/`);
+  await page.getByRole('button', { name: 'Add holding' }).click();
+  await expect(result(page)).toContainText('Fix the marked fields');
+  const row = page.getByRole('group', { name: 'Holding 4' });
+  await row.getByLabel('Name').fill('Cash');
+  await row.getByLabel('Value now').fill('0');
+  await row.getByLabel('Target').fill('5');
+  await expect(result(page)).toContainText('They add up to 105%');
+});
+
+test('Monte Carlo runs on request and marks old results', async ({ page }) => {
+  await page.goto(`${base}/monte-carlo-retirement-simulator/`);
+  await expect(result(page)).toContainText('Run the simulation');
+  const run = page.getByRole('button', { name: 'Run simulation' });
+  await run.click();
+  await expect(result(page)).toContainText(/\d+%/);
+  const first = await result(page).innerText();
+  await page.getByLabel('Savings now').fill('5');
+  await expect(result(page)).toContainText('numbers changed');
+  await page.getByLabel('Savings now').fill('100000');
+  await run.click();
+  expect(await result(page).innerText()).toBe(first);
+});
+
+test('files are read and saved on the device without any request', async ({ page, baseURL }) => {
+  const { problems, requests } = watch(page, baseURL ?? '');
+  await page.goto(`${base}/beta-calculator/`);
+  await page.getByLabel('Returns in %').waitFor();
+  const before = requests.length;
+  await page.getByLabel('open a CSV file').setInputFiles({
+    name: 'returns.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('Date,Mine,Index\n2025-01,2,1\n2025-02,4,2\n2025-03,-6,-3\n2025-04,,1\n'),
+  });
+  await expect(result(page)).toContainText('1 incomplete rows');
+  await expect(result(page)).toContainText('moved about 2%');
+  expect(requests.slice(before)).toEqual([]);
+
+  await page.goto(`${base}/net-worth-calculator/`);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save as a CSV file' }).click();
+  expect((await download).suggestedFilename()).toBe('net-worth.csv');
+  expect(problems.filter((problem) => !problem.startsWith('blob:'))).toEqual([]);
+});
+
 test('bad input shows a message, no result, and reset restores the example', async ({ page }) => {
   await page.goto(`${base}/loan-emi-and-prepayment-calculator/`);
   const amount = page.getByLabel('Loan amount');
@@ -162,7 +278,7 @@ test('typed numbers never leave the page', async ({ page, baseURL }) => {
     await page.getByRole('button', { name: 'Reset to example' }).waitFor();
     const before = requests.length;
     const url = page.url();
-    const inputs = page.locator('main input[type="text"]');
+    const inputs = page.locator('main input[type="text"], main textarea');
     await inputs.first().fill('73519');
     await inputs.first().press('Enter');
     for (const summary of await page.locator('summary').all()) await summary.click();

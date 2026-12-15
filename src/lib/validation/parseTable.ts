@@ -26,7 +26,7 @@ const toNumber = (cell: string): number | null => {
  */
 export function parseTable(text: string): ParsedTable {
   const rows = text
-    .replace(/^﻿/, '')
+    .replace(/^\uFEFF/, '')
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line !== '')

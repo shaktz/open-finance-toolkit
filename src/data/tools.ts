@@ -63,7 +63,7 @@ export const tools: readonly Tool[] = [
     category: 'personal-finance',
     description: 'Find your target emergency fund and the monthly saving to reach it.',
     keywords: ['savings', 'rainy day', 'expenses'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 4,
@@ -72,7 +72,7 @@ export const tools: readonly Tool[] = [
     category: 'personal-finance',
     description: 'See how inflation changes future costs and what money is worth.',
     keywords: ['real value', 'nominal', 'cost of living'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 5,
@@ -90,7 +90,7 @@ export const tools: readonly Tool[] = [
     category: 'investment-planning',
     description: 'Measure annualised return for a single period or for dated cash flows.',
     keywords: ['annualised return', 'irr', 'cash flow'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 7,
@@ -99,7 +99,7 @@ export const tools: readonly Tool[] = [
     category: 'investment-planning',
     description: 'Compare your current asset mix with the targets you set.',
     keywords: ['portfolio', 'weights', 'diversification'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 8,
@@ -108,7 +108,7 @@ export const tools: readonly Tool[] = [
     category: 'investment-planning',
     description: 'Estimate your retirement corpus, your need and the gap between them.',
     keywords: ['pension', 'corpus', 'nps'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 9,
@@ -117,7 +117,7 @@ export const tools: readonly Tool[] = [
     category: 'trading',
     description: 'Find the maximum quantity for the amount you are willing to risk.',
     keywords: ['stop loss', 'risk', 'lot size'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 10,
@@ -126,7 +126,7 @@ export const tools: readonly Tool[] = [
     category: 'trading',
     description: 'Compare possible loss and gain for an entry, stop loss and target.',
     keywords: ['rr ratio', 'target', 'stop loss'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 11,
@@ -145,7 +145,7 @@ export const tools: readonly Tool[] = [
     category: 'trading',
     description: 'Measure a fall from peak and the gain needed to recover.',
     keywords: ['loss', 'peak', 'trough'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 13,
@@ -154,7 +154,7 @@ export const tools: readonly Tool[] = [
     category: 'trading',
     description: 'See profit or loss at expiry, with breakeven, for a single option.',
     keywords: ['call', 'put', 'strike', 'premium', 'breakeven'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 14,
@@ -199,7 +199,7 @@ export const tools: readonly Tool[] = [
       'recurring deposit',
       'bank',
     ],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 17,
@@ -236,7 +236,7 @@ export const tools: readonly Tool[] = [
     category: 'everyday-utilities',
     description: 'Convert an amount using an exchange rate you enter.',
     keywords: ['forex', 'exchange rate', 'usd', 'inr'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 21,
@@ -245,7 +245,7 @@ export const tools: readonly Tool[] = [
     category: 'everyday-utilities',
     description: 'Find the regular saving needed to reach a goal on time.',
     keywords: ['target', 'goal', 'monthly saving'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 22,
@@ -254,7 +254,7 @@ export const tools: readonly Tool[] = [
     category: 'everyday-utilities',
     description: 'Add up what you own and owe to see your net worth.',
     keywords: ['assets', 'liabilities', 'balance'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 23,
@@ -263,7 +263,7 @@ export const tools: readonly Tool[] = [
     category: 'everyday-utilities',
     description: 'Compare the avalanche and snowball ways of clearing several debts.',
     keywords: ['credit card', 'avalanche', 'snowball', 'loan'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 24,
@@ -272,7 +272,7 @@ export const tools: readonly Tool[] = [
     category: 'everyday-utilities',
     description: 'Compare the long-term cost of renting and buying a home.',
     keywords: ['house', 'property', 'home loan'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 25,
@@ -281,7 +281,7 @@ export const tools: readonly Tool[] = [
     category: 'everyday-utilities',
     description: 'Estimate study-period interest, EMI and total repayment.',
     keywords: ['student loan', 'moratorium', 'emi'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 26,
@@ -290,7 +290,7 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'Calculate current yield and yield to maturity.',
     keywords: ['ytm', 'coupon', 'debenture'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 27,
@@ -299,7 +299,7 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'Calculate dividend income, with an optional tax assumption.',
     keywords: ['shares', 'income', 'payout'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 28,
@@ -308,7 +308,7 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'Measure how closely the returns of your assets move together.',
     keywords: ['pearson', 'csv', 'diversification'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 29,
@@ -317,7 +317,7 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'Measure how an asset has moved relative to a benchmark.',
     keywords: ['volatility', 'benchmark', 'nifty'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 30,
@@ -326,7 +326,7 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'Measure return earned per unit of total volatility.',
     keywords: ['risk adjusted', 'volatility'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 31,
@@ -335,7 +335,7 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'Measure return earned per unit of downside risk.',
     keywords: ['risk adjusted', 'downside'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 32,
@@ -344,7 +344,7 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'See the drift from your targets and the amounts that would close it.',
     keywords: ['weights', 'drift', 'allocation'],
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 33,
@@ -353,6 +353,6 @@ export const tools: readonly Tool[] = [
     category: 'advanced-analysis',
     description: 'Simulate many possible outcomes for a retirement plan.',
     keywords: ['probability', 'simulation', 'corpus'],
-    status: 'planned',
+    status: 'available',
   },
 ];

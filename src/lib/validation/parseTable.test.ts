@@ -6,7 +6,7 @@ describe('parseTable', () => {
     expect(parseTable('1.2\n-0.5%\n 3 \n').columns).toEqual([[1.2, -0.5, 3]]);
   });
   it('reads headers, dates, quotes and Windows line endings', () => {
-    const table = parseTable('﻿Date,"Fund A",Index\r\n2024-01,1.5,2\r\n2024-02,-1,0.5\r\n');
+    const table = parseTable('\uFEFFDate,"Fund A",Index\r\n2024-01,1.5,2\r\n2024-02,-1,0.5\r\n');
     expect(table).toEqual({
       names: ['Fund A', 'Index'],
       columns: [
