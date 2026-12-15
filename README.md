@@ -4,14 +4,18 @@ The source of **Meedhimoney Free Tools**: free, private financial calculators fo
 
 Your finances. Your data. Your control.
 
-**Status: in development and not live yet.** 6 of 33 planned tools are ready:
+**Status: all 33 tools are built and tested. Not live yet.**
 
-- Percentage
-- Discount
-- GST, VAT and sales tax (rates for India, the UK, Canada and Australia; type your own elsewhere)
-- Compound interest
-- SIP and lumpsum
-- Loan EMI and prepayment
+| Category                | Tools                                                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Personal finance        | SIP and lumpsum, loan EMI and prepayment, emergency fund, inflation                                                  |
+| Investment planning     | Compound interest, CAGR and XIRR, asset allocation, retirement                                                       |
+| Trading                 | Position size, risk to reward, brokerage and charges, drawdown, options payoff                                       |
+| Salary, tax and savings | Income tax, take-home pay, FD and RD                                                                                 |
+| Everyday                | Discount, GST/VAT/sales tax, percentage, currency, savings goal, net worth, debt payoff, rent or buy, education loan |
+| Advanced                | Bond yield, dividend income, correlation, beta, Sharpe, Sortino, rebalancing, Monte Carlo                            |
+
+Tax and salary rules cover India, the US, the UK, Canada and Australia. The other tools work anywhere.
 
 See [project status](docs/PROJECT_STATUS.md) and the [plan](docs/AUDIT_AND_PLAN.md).
 

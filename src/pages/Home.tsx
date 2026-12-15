@@ -96,11 +96,14 @@ export function Home() {
         <p role="status" className="mt-4 text-sm text-muted">
           {found.length === 0
             ? 'No tools match. Try another word or choose All.'
-            : `Showing ${found.length} of ${tools.length}. ${available} are ready to use.`}
+            : `Showing ${found.length} of ${tools.length} tools.${available < tools.length ? ` ${available} are ready to use.` : ''}`}
         </p>
       </div>
 
-      <ToolList title="Ready to use" items={found.filter((tool) => tool.status === 'available')} />
+      <ToolList
+        title={available < tools.length ? 'Ready to use' : 'Tools'}
+        items={found.filter((tool) => tool.status === 'available')}
+      />
       <ToolList title="Coming later" items={found.filter((tool) => tool.status !== 'available')} />
 
       <div className="mt-14 grid gap-6 border-t border-line pt-10 sm:grid-cols-2">

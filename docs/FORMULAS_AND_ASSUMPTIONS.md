@@ -40,3 +40,59 @@ Shared rules: calculations are not rounded until display, half is rounded away f
 - An extra payment is applied just after that month's regular payment. It either shortens the loan or lowers the payment.
 - Examples (independent): 200,000 at 7% for 240 months is 1,550.60 a month and 172,143.49 interest. With 20,000 extra after month 24 it ends in 200 months with 129,627.48 interest, or the payment falls to 1,387.50 with 156,913.80 interest. 300,000 at 5% half-yearly for 25 years is 1,744.81. Tests: `src/lib/finance/loan.test.ts`.
 - Limits: fixed rate, no fees, and no rounding of each payment.
+
+## Planning tools
+
+Tests: `src/lib/finance/planning.test.ts`. All examples are independent.
+
+- **Emergency fund:** `target = expenses * months`; gap divided by the months left. No interest. Example: 2,000 x 6 less 3,000 over 12 months is 750.
+- **Inflation:** `amount * (1 + i)^years` and `amount / (1 + i)^years`. Example: 1,000 at 6% for 10 years is 1,790.85 and 558.39.
+- **Savings goal:** end-of-period savings at `(1 + r)^(1/p) - 1`. Example: 500,000 from 50,000 in 5 years at 8% needs 5,847.36 a month.
+- **Retirement:** monthly growth before retirement (start of month). The need is the present value, on the first day of retirement, of spending paid monthly in advance and rising monthly with inflation. The example is on the tool page.
+- **FD and RD:** `P * (1 + r/n)^(n*t)`; each recurring instalment is compounded for its own time from the start of its month. Example: 100,000 at 7% quarterly for 2 years is 114,888.18; 5,000 a month is 129,098.90.
+- **Education loan:** interest during the pause is paid, simple (added once) or compounded monthly; then a level payment. Example: 1,000,000 at 10%, 30 months, 10 years is 13,215.07, 16,518.84 or 16,950.92.
+- **Debt payoff:** monthly interest of rate / 12, all minimums, then all spare money to one debt. The total budget stays fixed. Limit 600 months. Example: 1,256.15 against 1,518.60 interest.
+- **Rent or buy:** both people spend the same each month, and the one with the cheaper month invests the difference. Rent rises yearly; home value and investments grow monthly. Example: 178,139 against 190,270 after 10 years.
+- **Dividend income:** `shares * dividend * payments`, less one flat tax rate.
+- **Net worth, currency:** sums, and amount x a typed rate. CSV export disarms cells that a spreadsheet could run as formulas.
+
+## Market and portfolio tools
+
+Tests: `src/lib/finance/markets.test.ts`.
+
+- **CAGR:** `(end / begin)^(1/years) - 1`.
+- **XIRR:** actual/365. Scans yearly growth factors from 0.0001 to 10,000 in 2,000 logarithmic steps, then bisects. Outflows are negative. Refuses flows without both signs, flows all on one day, no root, or several roots. Two roots inside one scan step could be missed. Reference: the published spreadsheet example, 37.336%.
+- **Allocation and rebalancing:** `trade = new total * target - value`. Targets must total 100% (tolerance 0.01).
+- **Position size:** rounds down to whole lots. **Risk to reward** checks price order for the direction. **Drawdown:** recovery is `peak / value - 1`.
+- **Options:** single European-style payoff at expiry. Unlimited profit or loss is stated, not shown as a number.
+- **Bond yield:** price on a coupon date with whole periods, solved by bisection between -99% and 1,000% per period. The quoted yield is period yield x payments a year. Independent example: 6.6939%.
+- **Correlation, beta, Sharpe, Sortino:** sample statistics (n - 1). At least 3 returns. Yearly rates become `(1 + r)^(1/p) - 1` per period, and ratios are scaled by `sqrt(p)`. Downside deviation averages over all periods. Flat series are refused. Checked against Python's `statistics` module.
+- **Monte Carlo:** independent monthly lognormal growth, `exp(ln(1 + r)/12 + v/sqrt(12) * z)`, Box-Muller normals from a seeded mulberry32 generator. The entered return is the median. Cash moves at the start of the month. Tests cover the distribution, repeatability, and the zero-volatility ledger.
+
+## Tax and charges
+
+Tests: `src/lib/finance/tax.test.ts`. Rates and sources: `src/data/incomeTaxRates.ts` and `src/data/tradingCharges.ts`. All reviewed 2026-12-15.
+
+| Country        | Year         | Checked against                                                                  |
+| -------------- | ------------ | -------------------------------------------------------------------------------- |
+| India          | 2026-27      | Three surcharge examples published by the Income Tax Department                  |
+| United States  | 2026         | Base amounts printed in Revenue Procedure 2025-32                                |
+| United Kingdom | 2026 to 2027 | Hand calculation from GOV.UK bands                                               |
+| Canada         | 2026         | Credit total in the CRA's T4032 example, and the published contribution maximums |
+| Australia      | 2026-27      | Base amounts in the ATO table                                                    |
+
+Known limits:
+
+- US state, Canadian provincial and Quebec rules are not built in. Users type an estimate.
+- Australia uses the 2025-26 low-income Medicare thresholds, the latest published when checked.
+- India: capital gains and other special-rate income are not covered. The EPF ceiling is 25,000 a month, from 17 September 2026, applied to the whole year.
+- Trading: India (NSE rates), the US and the UK only. BSE's charge was found only on a broker's page, so users type it.
+
+### Rates to recheck
+
+| When           | What                                              |
+| -------------- | ------------------------------------------------- |
+| 1 January 2027 | FINRA fee restarts; new US and Canadian tax years |
+| 1 April 2027   | India: new tax year, STT                          |
+| 6 April 2027   | UK: new tax year                                  |
+| 1 July 2027    | Australia: 15% rate falls to 14%, new offset      |

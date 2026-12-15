@@ -1,37 +1,33 @@
 # Project status
 
-Updated: 2026-12-15
+Updated: 2026-12-16
 
-## Milestones 0, 1 and 2: plan, foundation and first six tools (built, not live)
+## All 33 tools built (Milestones 0 to 5). Not live yet
 
 **Completed**
 
-- Plan updated for a global audience at `meedhimoney.com/tools`
-- Country choice, search, category filters, content pages, shared calculator parts
-- Percentage, Discount, GST/VAT/Sales Tax, Compound Interest, SIP and Lumpsum, Loan EMI and Prepayment
-- Sales tax rates checked on official pages for India, the UK, Canada and Australia
-- A separate HTML file per page, a sitemap, and Apache settings
-- MIT license, issue forms and pull request template
+- 33 tools with method, assumptions, worked example and tests
+- Income tax, take-home pay: India, US, UK, Canada, Australia
+- Trading charges: India, US, UK; typed rates elsewhere
+- CSV files opened and saved on the device
+- Upload package tested on a local Apache server
 
-**Tests run on 2026-12-15**
+**Tests**
 
-| Command            | Result                                                                |
-| ------------------ | --------------------------------------------------------------------- |
-| `npm run check`    | Passed: types, lint, format, 40 unit tests, build                     |
-| `npm run test:e2e` | Passed: 50 of 50 (25 tests on desktop and phone sizes, Chromium only) |
+| Command            | Result                                                                  |
+| ------------------ | ----------------------------------------------------------------------- |
+| `npm run check`    | Passed: types, lint, format, 119 unit tests, build                      |
+| `npm run test:e2e` | Passed: 162 of 162 (81 tests on desktop and phone sizes, Chromium only) |
 
-**Not tested:** Bluehost, the GitHub Actions workflow, Firefox, Safari, screen readers.
+**Not tested:** Bluehost, Firefox, Safari, screen readers.
 
 **Known issues**
 
+- Limits of each tax rule are listed in [FORMULAS_AND_ASSUMPTIONS.md](FORMULAS_AND_ASSUMPTIONS.md#tax-and-charges).
 - Page text is drawn by JavaScript. Titles and descriptions are in the HTML, but the body is not.
-- Canadian provincial sales taxes must be added by the user.
 - Vite prints a warning about a future configuration format. It does not affect the build.
-
-**Owner decisions needed:** approval to go live, and the final public name.
 
 **Next steps**
 
-1. Owner tries the tools.
-2. Milestone 3a: Emergency Fund, Inflation, Savings Goal, FD and RD, Currency Converter, Net Worth.
-3. With approval: add a Free Tools link to meedhimoney.com and upload the build to its `tools` folder.
+1. Owner uploads the package. Then check the live site: pages, refresh, headers, and no added scripts.
+2. Recheck rates on the dates listed in the formulas document. The first is 1 January 2027.

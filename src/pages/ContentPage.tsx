@@ -43,6 +43,11 @@ const bodies: Record<PageSlug, ReactNode> = {
         tools. Fonts and code are not loaded from other companies. The pages also tell your browser
         to block background connections made by the site’s own code.
       </p>
+      <h2>Files</h2>
+      <p>
+        Some tools can open a CSV file or save one. Your browser reads and writes these files on
+        your own device. They are never uploaded.
+      </p>
       <h2>Your country</h2>
       <p>
         The site guesses a country from your browser’s time zone and language to pick a currency.
@@ -87,7 +92,7 @@ const bodies: Record<PageSlug, ReactNode> = {
       <p>
         Tax rates come from official government pages, which are listed on the tool with the date
         they were last checked. Sales tax rates were last checked on {salesTaxReviewed}. A tool that
-        needs rates we could not confirm is not released.
+        needs rates we could not confirm asks you to type them, or leaves that country out.
       </p>
       <p>
         {repository(
