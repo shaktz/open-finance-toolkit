@@ -4,6 +4,7 @@ import { useRegion } from '../../app/region';
 import { regionIds, regions, type RegionId } from '../../config/regions';
 import { site } from '../../config/site';
 import { pages } from '../../data/pages';
+import { CoffeeButton } from './CoffeeButton';
 import { ErrorBoundary } from './ErrorBoundary';
 import { ExternalLink } from './ExternalLink';
 
@@ -48,7 +49,7 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line py-4">
+      <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:gap-x-6 border-b border-line py-4">
         <p className="font-serif text-lg">
           <a href={site.parentSite.url} className="font-semibold hover:underline">
             {site.parentSite.name}
@@ -60,6 +61,9 @@ export function Layout() {
             Free Tools
           </Link>
         </p>
+        <div className="sm:ml-auto">
+          <CoffeeButton shortOnPhone />
+        </div>
         <RegionPicker />
       </header>
       <main id="main" ref={main} tabIndex={-1} className="grow py-10 outline-none sm:py-14">

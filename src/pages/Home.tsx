@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router';
 import { usePageTitle } from '../app/usePageTitle';
+import { CoffeeButton } from '../components/layout/CoffeeButton';
 import { ExternalLink } from '../components/layout/ExternalLink';
 import { site } from '../config/site';
 import { searchTools } from '../data/searchTools';
@@ -127,7 +128,7 @@ export function Home() {
               unlocks nothing extra.
             </p>
             <p className="mt-2">
-              <ExternalLink href={site.buyMeACoffeeUrl}>Buy me a coffee</ExternalLink>
+              <CoffeeButton />
             </p>
           </section>
         )}

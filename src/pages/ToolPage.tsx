@@ -3,7 +3,9 @@ import { Link, useParams } from 'react-router';
 import { toolModules } from '../app/toolModules';
 import { usePageTitle } from '../app/usePageTitle';
 import type { ToolContent } from '../components/calculator/types';
+import { CoffeeButton } from '../components/layout/CoffeeButton';
 import { ExternalLink } from '../components/layout/ExternalLink';
+import { site } from '../config/site';
 import { categories, tools, type Tool } from '../data/tools';
 import { NotFound } from './NotFound';
 
@@ -22,6 +24,12 @@ function ToolBody({ content }: { content: ToolContent }) {
         >
           Reset to example
         </button>
+        {site.buyMeACoffeeUrl && (
+          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <p>Did this help? The tools are free, and support is optional.</p>
+            <CoffeeButton />
+          </div>
+        )}
       </div>
       <div className="prose-block mt-12 border-t border-line">
         <h2>How it is worked out</h2>

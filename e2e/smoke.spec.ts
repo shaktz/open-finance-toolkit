@@ -385,3 +385,15 @@ test('security policy refuses outbound connections', async ({ page }) => {
   });
   expect(outcome).toEqual({ fetched: false, directive: 'connect-src' });
 });
+
+test('the coffee button is at the top of each page and under each result', async ({ page }) => {
+  const coffee = page.getByRole('link', { name: /Buy me a coffee.*new tab/ });
+  await page.goto(`${base}/`);
+  await expect(page.getByRole('banner').getByRole('link', { name: /coffee/ })).toHaveAttribute(
+    'href',
+    'https://buymeacoffee.com/shaktz',
+  );
+  await page.goto(`${base}/percentage-calculator/`);
+  await expect(page.getByRole('main').getByRole('link', { name: /coffee/ })).toBeVisible();
+  await expect(coffee).toHaveCount(2);
+});

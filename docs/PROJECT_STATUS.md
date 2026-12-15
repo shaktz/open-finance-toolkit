@@ -12,13 +12,14 @@ Updated: 2026-12-16
 - CSV files opened and saved on the device
 - Upload package tested on a local Apache server
 - Uploaded to Bluehost on 16 December 2026
+- Buy Me a Coffee button at the top of each page and under each result
 
 **Tests**
 
 | Command            | Result                                                                   |
 | ------------------ | ------------------------------------------------------------------------ |
 | `npm run check`    | Passed: types, lint, format, 119 unit tests, build                       |
-| `npm run test:e2e` | Passed: 226 of 226 (113 tests on desktop and phone sizes, Chromium only) |
+| `npm run test:e2e` | Passed: 228 of 228 (114 tests on desktop and phone sizes, Chromium only) |
 
 **Live site check (16 December 2026, desktop Chrome):** all 39 pages return the expected size, all 33 tools open and show results, a missing page returns 404, and the security policy is active. No added scripts were found on the homepage.
 
