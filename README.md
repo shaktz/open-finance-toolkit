@@ -1,10 +1,10 @@
 # Open Finance Toolkit
 
-The source of **Meedhimoney Free Tools**: free, private financial calculators for any country, planned for `meedhimoney.com/tools`.
+The source of **Meedhimoney Free Tools**: free, private financial calculators for any country, live at [meedhimoney.com/tools](https://meedhimoney.com/tools/).
 
 Your finances. Your data. Your control.
 
-**Status: all 33 tools are built and tested. Not live yet.**
+**Status: all 33 tools are live since 16 December 2026.**
 
 | Category                | Tools                                                                                                                |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |

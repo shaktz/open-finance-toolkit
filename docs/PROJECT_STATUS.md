@@ -2,7 +2,7 @@
 
 Updated: 2026-12-16
 
-## All 33 tools built (Milestones 0 to 5). Not live yet
+## All 33 tools built and live at meedhimoney.com/tools
 
 **Completed**
 
@@ -11,6 +11,7 @@ Updated: 2026-12-16
 - Trading charges: India, US, UK; typed rates elsewhere
 - CSV files opened and saved on the device
 - Upload package tested on a local Apache server
+- Uploaded to Bluehost on 16 December 2026
 
 **Tests**
 
@@ -19,7 +20,9 @@ Updated: 2026-12-16
 | `npm run check`    | Passed: types, lint, format, 119 unit tests, build                       |
 | `npm run test:e2e` | Passed: 226 of 226 (113 tests on desktop and phone sizes, Chromium only) |
 
-**Not tested:** Bluehost, Firefox, Safari, screen readers.
+**Live site check (16 December 2026, desktop Chrome):** all 39 pages return the expected size, all 33 tools open and show results, a missing page returns 404, and the security policy is active. No added scripts were found on the homepage.
+
+**Not tested:** Firefox, Safari, screen readers, and the live site on a real phone.
 
 **Known issues**
 
@@ -29,5 +32,4 @@ Updated: 2026-12-16
 
 **Next steps**
 
-1. Owner uploads the package. Then check the live site: pages, refresh, headers, and no added scripts.
-2. Recheck rates on the dates listed in the formulas document. The first is 1 January 2027.
+1. Recheck rates on the dates listed in the formulas document. The first is 1 January 2027.

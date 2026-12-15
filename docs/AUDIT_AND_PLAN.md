@@ -102,5 +102,5 @@ CTC to In-Hand moves from Milestone 3 to 5 because it depends on income tax rule
 ## 6. Open decisions
 
 1. Final public name, if not "Meedhimoney Free Tools".
-2. Approval to go live.
+2. Approval to go live. Given; live since 16 December 2026.
 3. Offline installation (PWA): recommended for after the first release.
