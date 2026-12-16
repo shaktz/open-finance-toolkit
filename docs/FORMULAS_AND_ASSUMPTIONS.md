@@ -86,6 +86,17 @@ Tests: `src/lib/finance/markets.test.ts`.
 - **Correlation, beta, Sharpe, Sortino:** sample statistics (n - 1). At least 3 returns. Yearly rates become `(1 + r)^(1/p) - 1` per period, and ratios are scaled by `sqrt(p)`. Downside deviation averages over all periods. Flat series are refused. Checked against Python's `statistics` module.
 - **Monte Carlo:** independent monthly lognormal growth, `exp(ln(1 + r)/12 + v/sqrt(12) * z)`, Box-Muller normals from a seeded mulberry32 generator. The entered return is the median. Cash moves at the start of the month. Tests cover the distribution, repeatability, and the zero-volatility ledger.
 
+## India: savings and salary
+
+Tests: `src/lib/finance/india.test.ts`. Rules, rates and sources: `src/data/indiaSchemes.ts`, reviewed 2026-12-16. These tools always use rupees. Reference values are separate Python month-by-month ledgers.
+
+- **PPF, Sukanya Samriddhi:** monthly interest on the lowest balance from the 5th to the month end, credited yearly and rounded to a rupee. PPF runs to the end of the 15th year after the opening year, so 16 financial years. Sukanya: deposits for 15 years, maturity after 21. Examples: 40,68,208 and 71,82,127.
+- **EPF:** 12% each side, rounded to a rupee. Employer pension share is 8.33% of wages up to 25,000. Each contribution earns from the next month. Example: 1,37,19,134.
+- **EPF pension ceiling:** press releases from EPFO offices (23 September 2026) give 2,083 a month. G.S.R. 890(E) of 15 October 2026 sets 15,000 for the Central Government's 1.16% share. Some readers apply it to the employer share too. The page says so.
+- **NPS:** exit at 60 or later. Smallest pension share 20% (private) or 40% (government), none up to 8 lakh. The tax-free lump sum is 60% of the balance. The 8 to 12 lakh instalment choice is not modelled.
+- **Gratuity:** wages x 15 / 26 x years, more than 6 months rounds up, capped at 20 lakh. Wages are at least half of total pay (Labour Ministry FAQ 9 example: 60,000 gives 30,000).
+- **HRA:** least of three limits in Rule 279 of the Income-tax Rules, 2026. 50% in eight cities. Old regime only.
+
 ## Tax and charges
 
 Tests: `src/lib/finance/tax.test.ts`. Rates and sources: `src/data/incomeTaxRates.ts` and `src/data/tradingCharges.ts`. All reviewed 2026-12-15.
@@ -107,9 +118,9 @@ Known limits:
 
 ### Rates to recheck
 
-| When           | What                                              |
-| -------------- | ------------------------------------------------- |
-| 1 January 2027 | FINRA fee restarts; new US and Canadian tax years |
-| 1 April 2027   | India: new tax year, STT                          |
-| 6 April 2027   | UK: new tax year                                  |
-| 1 July 2027    | Australia: 15% rate falls to 14%, new offset      |
+| When           | What                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| 1 January 2027 | FINRA fee restarts; new US and Canadian tax years; PPF and Sukanya rates (then every quarter) |
+| 1 April 2027   | India: new tax year, STT; EPF rate for 2026-27                                                |
+| 6 April 2027   | UK: new tax year                                                                              |
+| 1 July 2027    | Australia: 15% rate falls to 14%, new offset                                                  |

@@ -48,4 +48,10 @@ export const toolModules: Record<string, () => Promise<{ default: ToolContent }>
   'freelance-rate-calculator': () => import('../features/work-business/freelanceRate'),
   'profit-margin-and-break-even-calculator': () => import('../features/work-business/margin'),
   'invoice-maker': () => import('../features/work-business/invoice'),
+  'ppf-calculator': () => import('../features/india/ppf'),
+  'epf-calculator': () => import('../features/india/epf'),
+  'nps-calculator': () => import('../features/india/nps'),
+  'sukanya-samriddhi-calculator': () => import('../features/india/sukanya'),
+  'gratuity-calculator': () => import('../features/india/gratuity'),
+  'hra-calculator': () => import('../features/india/hra'),
 };

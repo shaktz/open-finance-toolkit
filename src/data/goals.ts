@@ -127,6 +127,26 @@ const data: readonly GoalData[] = [
     ],
   },
   {
+    id: 'india-savings',
+    name: 'Use Indian savings schemes',
+    steps: [
+      ['epf-calculator', 'What will my provident fund grow to?'],
+      ['ppf-calculator', 'What could a PPF account add?'],
+      ['nps-calculator', 'What pension could NPS pay me?'],
+      ['sukanya-samriddhi-calculator', 'What can I save for my daughter?'],
+    ],
+  },
+  {
+    id: 'india-job',
+    name: 'Check my Indian salary benefits',
+    steps: [
+      ['hra-calculator', 'How much of my HRA is tax-free?'],
+      ['epf-calculator', 'How much goes into my PF?'],
+      ['take-home-pay-calculator', 'What will I really receive?'],
+      ['gratuity-calculator', 'What am I owed if I leave?'],
+    ],
+  },
+  {
     id: 'share',
     name: 'Share costs with friends',
     steps: [

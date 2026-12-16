@@ -5,14 +5,14 @@ import { categories, toolPath, tools } from './tools';
 
 describe('tool registry', () => {
   it('lists every tool in order', () => {
-    expect(tools.map((tool) => tool.id)).toEqual(Array.from({ length: 45 }, (_, i) => i + 1));
+    expect(tools.map((tool) => tool.id)).toEqual(Array.from({ length: 51 }, (_, i) => i + 1));
   });
 
   it('has the expected number of tools in each category', () => {
     const sizes = Object.keys(categories).map(
       (id) => tools.filter((tool) => tool.category === id).length,
     );
-    expect(sizes).toEqual([8, 6, 6, 3, 11, 8, 3]);
+    expect(sizes).toEqual([8, 6, 6, 3, 11, 8, 3, 6]);
   });
 
   it('has unique, URL-safe routes', () => {

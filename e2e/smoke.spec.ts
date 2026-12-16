@@ -186,6 +186,12 @@ const defaults: [slug: string, expected: string[]][] = [
   ['beta-calculator', ['1.07', '0.9']],
   ['sharpe-ratio-calculator', ['1.38']],
   ['sortino-ratio-calculator', ['3.04']],
+  ['ppf-calculator', ['₹40,68,208', '₹22,50,000', '₹43,57,051']],
+  ['epf-calculator', ['₹1,37,19,134', '₹4,800', '₹2,717', '₹2,083']],
+  ['nps-calculator', ['₹1,64,62,539', '₹32,925']],
+  ['sukanya-samriddhi-calculator', ['₹71,82,127', 'when she is 24']],
+  ['gratuity-calculator', ['₹1,38,462']],
+  ['hra-calculator', ['₹1,56,000', '₹84,000']],
   ['loan-affordability-calculator', ['$219,270', '$1,700.00', '$188,946']],
   ['loan-refinance-calculator', ['$17,457', '$1,911.30', '$1,797.66', '2 years 3 months']],
   ['car-buy-vs-lease-calculator', ['leasing costs less', '$678', '$17,378', '$16,700']],
@@ -487,4 +493,23 @@ test('the invoice adds tax by country and prints alone', async ({ page }) => {
   await expect(page.getByRole('banner')).toBeHidden();
   await expect(page.getByRole('contentinfo')).toBeHidden();
   await expect(page.getByLabel('Invoice number')).toBeHidden();
+});
+
+test('India tools follow the choices and their limits', async ({ page }) => {
+  await page.goto(`${base}/ppf-calculator/`);
+  await page.getByLabel('When do you deposit?').selectOption('march');
+  await expect(result(page)).toContainText('₹37,98,514');
+  await page.goto(`${base}/epf-calculator/`);
+  await page.getByLabel('PF is taken on').selectOption('ceiling');
+  await expect(result(page)).toContainText('₹51,50,303');
+  await page.goto(`${base}/nps-calculator/`);
+  await page.getByLabel('Share used to buy a pension').fill('20');
+  await expect(result(page)).toContainText('taxable');
+  await page.getByLabel('Government', { exact: true }).check();
+  await expect(result(page)).toContainText('At least 40%');
+  await page.goto(`${base}/gratuity-calculator/`);
+  await page.getByLabel('Full years worked').fill('3');
+  await expect(result(page)).toContainText('at least 5 years');
+  await page.getByLabel('Why is the job ending?').selectOption('fixed-term');
+  await expect(result(page)).toContainText('₹69,231');
 });

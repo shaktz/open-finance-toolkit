@@ -17,6 +17,16 @@ export function RegionProvider({ children }: { children: ReactNode }) {
   return <RegionContext value={{ region, setRegion }}>{children}</RegionContext>;
 }
 
+/** Shows everything inside in rupees, whatever country is chosen at the top of the page. */
+export function IndiaOnly({ children }: { children: ReactNode }) {
+  const state = useContext(RegionContext);
+  return (
+    <RegionContext value={{ region: 'IN', setRegion: state?.setRegion ?? (() => undefined) }}>
+      {children}
+    </RegionContext>
+  );
+}
+
 export function useRegion() {
   const state = useContext(RegionContext);
   if (!state) throw new Error('useRegion needs RegionProvider');

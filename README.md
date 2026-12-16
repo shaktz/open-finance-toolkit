@@ -4,7 +4,7 @@ The source of **Meedhimoney Free Tools**: free, private financial calculators fo
 
 Your finances. Your data. Your control.
 
-**Status: 45 tools and a goal finder, live since 16 December 2026.**
+**Status: 45 tools and a goal finder live since 16 December 2026. Six India tools are built and not uploaded yet.**
 
 | Category                | Tools                                                                                                                                               |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -14,6 +14,7 @@ Your finances. Your data. Your control.
 | Salary, tax and savings | Income tax, take-home pay, FD and RD                                                                                                                |
 | Everyday                | Discount, GST/VAT/sales tax, percentage, currency, savings goal, net worth, debt payoff, rent or buy, education loan, monthly budget, bill splitter |
 | Work and business       | Freelance rate, margin and break-even, invoice maker                                                                                                |
+| India                   | PPF, EPF, NPS, Sukanya Samriddhi, gratuity, HRA                                                                                                     |
 | Advanced                | Bond yield, dividend income, correlation, beta, Sharpe, Sortino, rebalancing, Monte Carlo                                                           |
 
 Tax and salary rules cover India, the US, the UK, Canada and Australia. The other tools work anywhere.

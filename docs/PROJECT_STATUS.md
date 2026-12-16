@@ -2,25 +2,28 @@
 
 Updated: 2026-12-16
 
-## 45 tools live at meedhimoney.com/tools
+## 51 tools built, 45 live at meedhimoney.com/tools
+
+The India pack (tools 46 to 51) is tested and waiting to be uploaded.
 
 **Completed**
 
-- 45 tools with method, assumptions, worked example and tests
+- 51 tools with method, assumptions, worked example and tests
 - Income tax, take-home pay: India, US, UK, Canada, Australia
+- India: PPF, EPF, NPS, Sukanya Samriddhi, gratuity and HRA
 - Trading charges: India, US, UK; typed rates elsewhere
 - CSV files opened and saved on the device
 - Upload package tested on a local Apache server
 - Uploaded to Bluehost on 16 December 2026
-- Goal finder: 13 goals, each with its tools in order
+- Goal finder: 15 goals, each with its tools in order
 - Buy Me a Coffee button at the top of each page and under each result
 
 **Tests**
 
 | Command            | Result                                                                   |
 | ------------------ | ------------------------------------------------------------------------ |
-| `npm run check`    | Passed: types, lint, format, 141 unit tests, build                       |
-| `npm run test:e2e` | Passed: 308 of 308 (154 tests on desktop and phone sizes, Chromium only) |
+| `npm run check`    | Passed: types, lint, format, 153 unit tests, build                       |
+| `npm run test:e2e` | Passed: 346 of 346 (173 tests on desktop and phone sizes, Chromium only) |
 
 **Live site check (16 December 2026, desktop Chrome):** all 51 pages return the expected size, all 45 tools open and show results, a missing page returns 404, and the security policy is active. No added scripts were found on the homepage.
 
