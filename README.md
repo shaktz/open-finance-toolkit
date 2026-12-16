@@ -4,7 +4,7 @@ The source of **Meedhimoney Free Tools**: free, private financial calculators fo
 
 Your finances. Your data. Your control.
 
-**Status: 45 tools and a goal finder live since 16 December 2026. Six India tools are built and not uploaded yet.**
+**Status: 51 tools and a goal finder, live since 16 December 2026.**
 
 | Category                | Tools                                                                                                                                               |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |

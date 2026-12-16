@@ -2,9 +2,7 @@
 
 Updated: 2026-12-16
 
-## 51 tools built, 45 live at meedhimoney.com/tools
-
-The India pack (tools 46 to 51) is tested and waiting to be uploaded.
+## 51 tools live at meedhimoney.com/tools
 
 **Completed**
 
@@ -25,7 +23,7 @@ The India pack (tools 46 to 51) is tested and waiting to be uploaded.
 | `npm run check`    | Passed: types, lint, format, 153 unit tests, build                       |
 | `npm run test:e2e` | Passed: 346 of 346 (173 tests on desktop and phone sizes, Chromium only) |
 
-**Live site check (16 December 2026, desktop Chrome):** all 51 pages return the expected size, all 45 tools open and show results, a missing page returns 404, and the security policy is active. No added scripts were found on the homepage.
+**Live site check (16 December 2026, desktop Chrome):** all 57 pages return the expected size, all 51 tools open and show results, a missing page returns 404, and the security policy is active. No added scripts were found on the homepage.
 
 **Not tested:** Firefox, Safari, screen readers, and the live site on a real phone.
 
