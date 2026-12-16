@@ -12,10 +12,11 @@ Updated: 2026-12-17
 - Trading charges: India, US, UK; typed rates elsewhere
 - CSV files opened and saved on the device
 - Upload package tested on a local Apache server
-- Uploaded to Bluehost on 16 December 2026
+- Uploaded to Bluehost on 16 December 2026, last updated 17 December 2026
+- Google Search Console: domain verified and sitemap accepted with 57 pages on 17 December 2026
 - Goal finder: 15 goals, each with its tools in order
 - Buy Me a Coffee button at the top of each page and under each result
-- Built, not uploaded yet: a line about the Meedhimoney app under each result, search titles for five tools, and a `robots.txt` for the main site
+- Live since 17 December 2026: a line about the Meedhimoney app under each result, search titles for five tools, and a `robots.txt` for the main site
 
 **Tests**
 
