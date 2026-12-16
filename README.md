@@ -46,6 +46,10 @@ npm run test:e2e
 
 Static files for any Apache host. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#routing-and-hosting). Going live needs the owner's approval.
 
+## Support
+
+Every tool is free and stays free. If one helped you, you can [buy me a coffee](https://buymeacoffee.com/shaktz). It is optional and unlocks nothing.
+
 ## Contributing
 
 See [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
