@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { pages } from '../src/data/pages';
-import { toolPath, tools } from '../src/data/tools';
+import { toolPageTitle, toolPath, tools } from '../src/data/tools';
 
 const base = '/tools';
 const ready = tools.filter((tool) => tool.status === 'available');
@@ -76,7 +76,7 @@ test('country tools are accessible in every country', async ({ page }) => {
 test('each finished page has its own title and address for search engines', async ({ page }) => {
   for (const tool of ready) {
     const html = await (await page.request.get(base + toolPath(tool))).text();
-    expect(html).toContain(`<title>${tool.name.replaceAll('&', '&amp;')} |`);
+    expect(html).toContain(`<title>${toolPageTitle(tool).replaceAll('&', '&amp;')}</title>`);
     expect(html).toContain(`href="https://meedhimoney.com/tools${toolPath(tool)}"`);
   }
 });
@@ -512,4 +512,12 @@ test('India tools follow the choices and their limits', async ({ page }) => {
   await expect(result(page)).toContainText('at least 5 years');
   await page.getByLabel('Why is the job ending?').selectOption('fixed-term');
   await expect(result(page)).toContainText('₹69,231');
+});
+
+test('each result mentions the app once, and the tab keeps the search title', async ({ page }) => {
+  await page.goto(`${base}/debt-payoff-planner/`);
+  const app = page.getByRole('main').getByRole('link', { name: 'Try Meedhimoney for Windows' });
+  await expect(app).toHaveCount(1);
+  await expect(app).toHaveAttribute('href', 'https://meedhimoney.com/');
+  await expect(page).toHaveTitle('Debt Payoff Calculator: Snowball vs Avalanche | Meedhimoney');
 });

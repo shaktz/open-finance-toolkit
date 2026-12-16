@@ -1,3 +1,5 @@
+import { site } from '../config/site';
+
 export const categories = {
   'personal-finance': 'Personal Finance',
   'investment-planning': 'Investment Planning',
@@ -26,11 +28,17 @@ export interface Tool {
   category: CategoryId;
   description: string;
   keywords: readonly string[];
+  /** Optional wording for search engines, when people search for other words than `name`. */
+  search?: { title: string; description: string };
   status: ToolStatus;
 }
 
 /** Path inside the site, which is itself published under `site.base`. */
 export const toolPath = (tool: Tool): string => `/${tool.slug}/`;
+
+/** The browser tab and search result title. Search titles are long, so they end with the short name. */
+export const toolPageTitle = ({ name, search }: Tool): string =>
+  search ? `${search.title} | ${site.parentSite.name}` : `${name} | ${site.name}`;
 
 /** The only catalogue source. Do not repeat this data in components. */
 export const tools: readonly Tool[] = [
@@ -65,6 +73,11 @@ export const tools: readonly Tool[] = [
     category: 'personal-finance',
     description: 'Find your target emergency fund and the monthly saving to reach it.',
     keywords: ['savings', 'rainy day', 'expenses'],
+    search: {
+      title: 'Emergency Fund Calculator: How Much Should I Save?',
+      description:
+        'Find out how big your emergency fund should be and how much to save each month to get there. Free, no login.',
+    },
     status: 'available',
   },
   {
@@ -185,6 +198,11 @@ export const tools: readonly Tool[] = [
     category: 'salary-tax',
     description: 'Estimate monthly take-home pay from your yearly salary or CTC.',
     keywords: ['ctc', 'in-hand', 'net pay', 'paycheck', 'salary', 'pf', 'gratuity', 'take home'],
+    search: {
+      title: 'Take-Home Pay Calculator: US, UK, India and More',
+      description:
+        'Estimate your monthly take-home pay after tax in the US, UK, India, Canada or Australia. Free, no login, and your salary stays in your browser.',
+    },
     status: 'available',
   },
   {
@@ -265,6 +283,11 @@ export const tools: readonly Tool[] = [
     category: 'everyday-utilities',
     description: 'Compare the avalanche and snowball ways of clearing several debts.',
     keywords: ['credit card', 'avalanche', 'snowball', 'loan'],
+    search: {
+      title: 'Debt Payoff Calculator: Snowball vs Avalanche',
+      description:
+        'Compare the snowball and avalanche methods side by side. See how long each takes to clear your debts and the total interest. Free, no login.',
+    },
     status: 'available',
   },
   {
@@ -391,6 +414,11 @@ export const tools: readonly Tool[] = [
     category: 'everyday-utilities',
     description: 'Plan your needs, wants and savings, and see what is left each month.',
     keywords: ['50/30/20', 'spending', 'expenses', 'income', 'budget'],
+    search: {
+      title: 'Budget Calculator: 50/30/20 Monthly Budget Planner',
+      description:
+        'Free monthly budget calculator. Add your income and costs, compare them with the 50/30/20 rule and see what is left. No login.',
+    },
     status: 'available',
   },
   {
@@ -445,6 +473,11 @@ export const tools: readonly Tool[] = [
     category: 'work-business',
     description: 'Turn the pay you want into an hourly and daily rate.',
     keywords: ['hourly rate', 'day rate', 'contractor', 'consultant', 'self-employed'],
+    search: {
+      title: 'Freelance Rate Calculator: Hourly and Day Rate',
+      description:
+        'Work out the hourly and day rate to charge as a freelancer, after tax, business costs and weeks without work. Free, no login.',
+    },
     status: 'available',
   },
   {

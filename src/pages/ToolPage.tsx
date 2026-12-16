@@ -7,7 +7,7 @@ import { CoffeeButton } from '../components/layout/CoffeeButton';
 import { GoalProgress } from '../components/layout/GoalFinder';
 import { ExternalLink } from '../components/layout/ExternalLink';
 import { site } from '../config/site';
-import { categories, tools, type Tool } from '../data/tools';
+import { categories, toolPageTitle, tools, type Tool } from '../data/tools';
 import { NotFound } from './NotFound';
 
 function ToolBody({ content }: { content: ToolContent }) {
@@ -25,6 +25,15 @@ function ToolBody({ content }: { content: ToolContent }) {
         >
           Reset to example
         </button>
+        {site.app && (
+          <p className="mt-8 max-w-2xl rounded-lg border border-line bg-surface p-4">
+            {site.app.question}{' '}
+            <a href={site.app.url} className="link font-semibold">
+              Try {site.app.name}
+            </a>
+            , {site.app.offer}.
+          </p>
+        )}
         {site.buyMeACoffeeUrl && (
           <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
             <p>Did this help? The tools are free, and support is optional.</p>
@@ -80,7 +89,7 @@ const toolBodies: Record<string, ComponentType> = Object.fromEntries(
 );
 
 function ToolView({ tool }: { tool: Tool }) {
-  usePageTitle(tool.name);
+  usePageTitle(tool.name, toolPageTitle(tool));
   const Body = toolBodies[tool.slug];
   return (
     <>

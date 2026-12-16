@@ -1,7 +1,7 @@
 import type { Plugin } from 'vite';
 import { site } from '../src/config/site';
 import { pages } from '../src/data/pages';
-import { toolPath, tools } from '../src/data/tools';
+import { toolPageTitle, toolPath, tools } from '../src/data/tools';
 
 const policy = [
   "default-src 'none'",
@@ -24,14 +24,22 @@ export const securityHeaders: Record<string, string> = {
 const entries = [
   {
     path: '/',
-    title: 'Free financial calculators',
+    title: `Free financial calculators | ${site.name}`,
     description:
       'Free loan, budget, savings, investment, tax and business tools that run in your browser. No login and no tracking.',
   },
   ...tools
     .filter((tool) => tool.status === 'available')
-    .map((tool) => ({ path: toolPath(tool), title: tool.name, description: tool.description })),
-  ...pages.map(({ slug, title, description }) => ({ path: `/${slug}/`, title, description })),
+    .map((tool) => ({
+      path: toolPath(tool),
+      title: toolPageTitle(tool),
+      description: tool.search?.description ?? tool.description,
+    })),
+  ...pages.map(({ slug, title, description }) => ({
+    path: `/${slug}/`,
+    title: `${title} | ${site.name}`,
+    description,
+  })),
 ];
 
 const escape = (text: string) =>
@@ -74,7 +82,7 @@ export function hosting(): Plugin {
         const template = String(index.source);
 
         for (const { path, title, description } of entries) {
-          const fullTitle = escape(`${title} | ${site.name}`);
+          const fullTitle = escape(title);
           const head = [
             `<meta http-equiv="Content-Security-Policy" content="${policy}" />`,
             `<title>${fullTitle}</title>`,

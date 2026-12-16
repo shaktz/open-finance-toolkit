@@ -28,3 +28,10 @@ Build command: `npm run build`. Upload the contents of `dist`, including the hid
 ## Tool status
 
 `planned`, `needs-review` (rules not verified) or `available` (meets the full definition of done).
+
+## Search engines
+
+- Each page gets its title and description from `src/data/tools.ts`. `search` overrides them when people look for other words than the tool's name. The heading on the page stays the same.
+- The build writes `sitemap.xml` inside `/tools/`.
+- `robots.txt` only works at the root of the domain, so it is uploaded beside the Meedhimoney homepage and is not part of this build. It allows all pages and points to `https://meedhimoney.com/tools/sitemap.xml`.
+- The app mentioned under each result is `app` in `src/config/site.ts`. Set it to `null` to hide it.

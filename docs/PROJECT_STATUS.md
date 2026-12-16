@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-12-16
+Updated: 2026-12-17
 
 ## 51 tools live at meedhimoney.com/tools
 
@@ -15,13 +15,14 @@ Updated: 2026-12-16
 - Uploaded to Bluehost on 16 December 2026
 - Goal finder: 15 goals, each with its tools in order
 - Buy Me a Coffee button at the top of each page and under each result
+- Built, not uploaded yet: a line about the Meedhimoney app under each result, search titles for five tools, and a `robots.txt` for the main site
 
 **Tests**
 
 | Command            | Result                                                                   |
 | ------------------ | ------------------------------------------------------------------------ |
 | `npm run check`    | Passed: types, lint, format, 153 unit tests, build                       |
-| `npm run test:e2e` | Passed: 346 of 346 (173 tests on desktop and phone sizes, Chromium only) |
+| `npm run test:e2e` | Passed: 348 of 348 (174 tests on desktop and phone sizes, Chromium only) |
 
 **Live site check (16 December 2026, desktop Chrome):** all 57 pages return the expected size, all 51 tools open and show results, a missing page returns 404, and the security policy is active. No added scripts were found on the homepage.
 
